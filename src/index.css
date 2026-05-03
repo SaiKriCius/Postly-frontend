@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: postly-dark;
+}
+
+@layer base {
+  body {
+    @apply antialiased tracking-wide text-slate-100 min-h-screen;
+    /* Deep space background with subtle ambient glows */
+    background-color: #020617;
+    /* slate-950 */
+    background-image:
+      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(29, 155, 240, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+
+  /* Crucial for clean scrolling */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The core of our new design system - Fixed for Tailwind v4 */
+  .glass-panel {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/5 shadow-2xl shadow-black/20;
+  }
+
+  .neon-button {
+    @apply bg-gradient-to-r from-blue-500 to-violet-600 text-white shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-violet-500/50 transition-all duration-300;
+  }
+}
+
+/* Custom Postly Theme */
+@plugin "daisyui/theme" {
+  name: "postly-dark";
+  default: true;
+  --color-primary: #3b82f6;
+  /* Electric Blue */
+  --color-primary-content: #ffffff;
+  --color-secondary: #8b5cf6;
+  /* Vibrant Violet */
+  --color-base-100: #020617;
+  /* Slate 950 */
+  --color-base-200: #0f172a;
+  /* Slate 900 */
+  --color-base-300: #1e293b;
+  /* Slate 800 */
+  --color-base-content: #f8fafc;
+}
