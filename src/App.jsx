@@ -15,20 +15,37 @@ import LoadingSpinner from './components/common/LoadingSpinner';
 
 function App() {
   useEffect(() => {
+    let isBackendAwake = false;
+    let toastId = null;
+
     // Trigger to wake up the backend on Render
-    fetch('/api/auth/me').catch(() => {});
+    fetch('/api/auth/me')
+      .then(() => {
+        isBackendAwake = true;
+        if (toastId) toast.dismiss(toastId);
+      })
+      .catch(() => {
+        isBackendAwake = true;
+        if (toastId) toast.dismiss(toastId);
+      });
     
-    // Show popup notification
-    toast('Backend will start in 1 min', {
-      icon: '⏳',
-      duration: 6000,
-      style: {
-        background: 'rgba(15, 23, 42, 0.9)',
-        color: '#fff',
-        border: '1px solid rgba(255,255,255,0.1)',
-        backdropFilter: 'blur(10px)',
+    // Show popup notification only if backend takes longer than 1.5 seconds to respond
+    const timer = setTimeout(() => {
+      if (!isBackendAwake) {
+        toastId = toast('Backend will start in 1 min', {
+          icon: '⏳',
+          duration: 6000,
+          style: {
+            background: 'rgba(15, 23, 42, 0.9)',
+            color: '#fff',
+            border: '1px solid rgba(255,255,255,0.1)',
+            backdropFilter: 'blur(10px)',
+          }
+        });
       }
-    });
+    }, 1500);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const { data: authUser, isLoading } = useQuery({
